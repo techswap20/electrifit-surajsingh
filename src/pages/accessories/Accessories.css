@@ -1,0 +1,35 @@
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+  transition: all 0.3s ease;
+}
+
+.product-title {
+  height: 3rem;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+}
+
+.card-actions {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.product-card:hover .card-actions {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .product-title {
+    height: 2.8rem;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-title {
+    height: 2.4rem;
+    font-size: 13px;
+  }
+}

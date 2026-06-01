@@ -1,0 +1,5 @@
+[33m35fa947[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m Remove all old documentation and setup files - keep only application code
+[33mbf23e33[m Remove backup and build files: cleanup-backup, electrifit, node_modules
+[33m58d59f3[m Clean repository: remove old files and push updated code with database
+[33m13608f1[m[33m ([m[1;32mclean/release[m[33m)[m new build
+[33m4e37938[m Fix category and brand image URL normalization in admin listings

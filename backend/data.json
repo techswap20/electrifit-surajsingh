@@ -1,0 +1,93 @@
+{
+    "categories": [
+        {
+            "id": 1,
+            "name": "Bulbs",
+            "slug": "bulbs",
+            "image_url": "/bulb-1.avif",
+            "description": "LED and incandescent bulbs",
+            "is_active": 1
+        },
+        {
+            "id": 2,
+            "name": "Plugs",
+            "slug": "plugs",
+            "image_url": "/plug-1.avif",
+            "description": "Power plugs and sockets",
+            "is_active": 1
+        },
+        {
+            "id": 3,
+            "name": "Cables",
+            "slug": "cables",
+            "image_url": "/wire-1.avif",
+            "description": "Charging and power cables",
+            "is_active": 1
+        }
+    ],
+    "products": [
+        {
+            "id": 1,
+            "name": "Smart LED Bulb",
+            "slug": "smart-led-bulb",
+            "price": 599,
+            "compare_price": 999,
+            "image": "/bulb-1.avif",
+            "description": "Energy-efficient smart bulb with Wi-Fi control",
+            "rating": 4.5,
+            "review_count": 45
+        },
+        {
+            "id": 2,
+            "name": "Power Plug",
+            "slug": "power-plug",
+            "price": 299,
+            "compare_price": 499,
+            "image": "/plug-1.avif",
+            "description": "Durable power plug for home and office",
+            "rating": 4.2,
+            "review_count": 32
+        },
+        {
+            "id": 3,
+            "name": "USB Charging Cable",
+            "slug": "usb-charging-cable",
+            "price": 199,
+            "compare_price": 299,
+            "image": "/wire-1.avif",
+            "description": "Fast USB charging cable with reinforced jacket",
+            "rating": 4.6,
+            "review_count": 67
+        }
+    ],
+    "sliders": [
+        {
+            "id": 1,
+            "title": "Summer Power Sale",
+            "subtitle": "Best electrical deals of the season",
+            "image": "/bulb-1.avif",
+            "button_text": "Shop Now",
+            "button_link": "/shop"
+        },
+        {
+            "id": 2,
+            "title": "Smart Home Essentials",
+            "subtitle": "Upgrade your home with smart lighting",
+            "image": "/plug-1.avif",
+            "button_text": "Browse Products",
+            "button_link": "/products"
+        }
+    ],
+    "brands": [
+        {
+            "id": 1,
+            "name": "ElectroMax",
+            "logo": "/button-1.avif"
+        },
+        {
+            "id": 2,
+            "name": "PowerPro",
+            "logo": "/plug-2.avif"
+        }
+    ]
+}

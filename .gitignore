@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Build output
+build/
+dist/
+
+# Uploaded image storage
+/uploads/
+/backend/uploads/
+
+# Environment variables (secrets)
+.env
+.env.local
+.env.production
+.env.development
+
+# Database (SQLite - not needed for MySQL/phpMyAdmin)
+*.sqlite
+*.db
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Runtime data
+pids/
+*.pid
+
+# Coverage / testing
+coverage/
+.nyc_output/
+
+# Misc
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
