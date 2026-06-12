@@ -10,6 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 }
 
 require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/mock-data.php';
 
 function normalizeUploadsUrl($url) {
     if (!$url || !is_string($url)) return $url;
@@ -53,6 +54,19 @@ function normalizeUploadsUrl($url) {
 }
 
 $method = $_SERVER['REQUEST_METHOD'];
+
+// ⚠️ Check database connection - if down, use mock data
+$conn = getDBConnection();
+if (!$conn || !isDbConnected($conn)) {
+    // Database is unavailable - return mock data
+    echo json_encode([
+        'success' => true,
+        'data' => getMockCategories(),
+        'count' => count(getMockCategories()),
+        'notice' => 'Mock data returned - MySQL database unavailable. Please start MySQL in WAMP!'
+    ]);
+    exit();
+}
 
 try {
     if ($method === 'GET') {
@@ -113,13 +127,14 @@ try {
             while ($row = $result->fetch_assoc()) {
                 $row['image_url'] = normalizeUploadsUrl($row['image_url']);
                 if ($includeSubcategories) {
-                    // Get subcategories from the categories table using parent_id
-                    $subSql = "SELECT c.*, COUNT(p.id) as product_count
-                              FROM categories c
-                              LEFT JOIN products p ON c.id = p.category_id
-                              WHERE c.parent_id = ? AND c.is_active = 1
-                              GROUP BY c.id
-                              ORDER BY c.name ASC";
+                    // Get subcategories from the subcategories table
+                    $subSql = "SELECT s.id, s.category_id, s.name, s.slug, s.description, s.is_active, s.display_order,
+                              COUNT(p.id) as product_count
+                              FROM subcategories s
+                              LEFT JOIN products p ON s.id = p.subcategory_id
+                              WHERE s.category_id = ? AND s.is_active = 1
+                              GROUP BY s.id
+                              ORDER BY s.display_order, s.name ASC";
                     
                     $subStmt = $conn->prepare($subSql);
                     $catId = $row['id'];
@@ -128,7 +143,6 @@ try {
                     $subResult = $subStmt->get_result();
                     $subcategories = [];
                     while ($subRow = $subResult->fetch_assoc()) {
-                        $subRow['image_url'] = normalizeUploadsUrl($subRow['image_url']);
                         $subcategories[] = $subRow;
                     }
                     $row['subcategories'] = $subcategories;

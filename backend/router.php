@@ -17,100 +17,57 @@ if ($request_method === 'OPTIONS') {
     exit();
 }
 
+// Parse the request URI to extract the API endpoint
+$parsed_url = parse_url($request_uri);
+$path = $parsed_url['path'];
+
 // Handle API requests - support both /api/ and /backend/api/ paths
-if (strpos($request_uri, '/api/') === 0 || strpos($request_uri, '/backend/api/') === 0) {
-    // Get the API endpoint
-    if (strpos($request_uri, '/backend/api/') === 0) {
-        $api_endpoint = substr($request_uri, 13); // Remove '/backend/api/'
-    } else {
-        $api_endpoint = substr($request_uri, 5); // Remove '/api/'
-    }
-    $api_endpoint = strtok($api_endpoint, '?'); // Remove query string
-
-    // Temporary mock fallback for development when the database backend is not available
-    $mockData = [
-        'products.php' => [
-            [
-                'id' => 1,
-                'name' => 'Smart LED Bulb',
-                'slug' => 'smart-led-bulb',
-                'price' => 599,
-                'compare_price' => 999,
-                'image' => '/bulb-1.avif',
-                'description' => 'Energy-efficient smart bulb with Wi-Fi control',
-                'rating' => 4.5,
-                'review_count' => 45
-            ],
-            [
-                'id' => 2,
-                'name' => 'Power Plug',
-                'slug' => 'power-plug',
-                'price' => 299,
-                'compare_price' => 499,
-                'image' => '/plug-1.avif',
-                'description' => 'Durable power plug for home and office',
-                'rating' => 4.2,
-                'review_count' => 32
-            ],
-            [
-                'id' => 3,
-                'name' => 'USB Charging Cable',
-                'slug' => 'usb-charging-cable',
-                'price' => 199,
-                'compare_price' => 299,
-                'image' => '/wire-1.avif',
-                'description' => 'Fast USB charging cable with reinforced jacket',
-                'rating' => 4.6,
-                'review_count' => 67
-            ]
-        ],
-        'sliders.php' => [
-            [
-                'id' => 1,
-                'title' => 'Summer Power Sale',
-                'subtitle' => 'Best electrical deals of the season',
-                'image' => '/bulb-1.avif',
-                'button_text' => 'Shop Now',
-                'button_link' => '/shop'
-            ],
-            [
-                'id' => 2,
-                'title' => 'Smart Home Essentials',
-                'subtitle' => 'Upgrade your home with smart lighting',
-                'image' => '/plug-1.avif',
-                'button_text' => 'Browse Products',
-                'button_link' => '/products'
-            ]
-        ],
-        'categories.php' => [
-            ['id' => 1, 'name' => 'Bulbs', 'slug' => 'bulbs', 'image' => '/bulb-1.avif'],
-            ['id' => 2, 'name' => 'Plugs', 'slug' => 'plugs', 'image' => '/plug-1.avif'],
-            ['id' => 3, 'name' => 'Cables', 'slug' => 'cables', 'image' => '/wire-1.avif']
-        ],
-        'brands.php' => [
-            ['id' => 1, 'name' => 'ElectroMax', 'logo' => '/button-1.avif'],
-            ['id' => 2, 'name' => 'PowerPro', 'logo' => '/plug-2.avif']
-        ]
-    ];
-
+if (strpos($path, '/backend/api/') === 0) {
+    // Extract endpoint: /backend/api/products.php -> products.php
+    $api_endpoint = substr($path, 13);
+    
+    // Build the file path
     $api_file = __DIR__ . '/api/' . $api_endpoint;
-
+    
+    // Check if file exists and include it
     if (file_exists($api_file) && is_file($api_file)) {
         require $api_file;
-        exit;
+        exit();
     }
-
-    // Temporary mock fallback for development when the database backend is not available
-    if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($mockData[$api_endpoint])) {
-        header('Content-Type: application/json');
-        echo json_encode(['success' => true, 'data' => $mockData[$api_endpoint]]);
-        exit;
-    }
-
+    
+    // File not found - return error
     header('Content-Type: application/json');
     http_response_code(404);
-    echo json_encode(['success' => false, 'error' => 'API endpoint not found']);
-    exit;
+    echo json_encode([
+        'success' => false, 
+        'error' => 'API endpoint not found: ' . $api_endpoint,
+        'requested_file' => $api_file
+    ]);
+    exit();
+}
+
+if (strpos($path, '/api/') === 0) {
+    // Extract endpoint: /api/products.php -> products.php
+    $api_endpoint = substr($path, 5);
+    
+    // Build the file path
+    $api_file = __DIR__ . '/api/' . $api_endpoint;
+    
+    // Check if file exists and include it
+    if (file_exists($api_file) && is_file($api_file)) {
+        require $api_file;
+        exit();
+    }
+    
+    // File not found - return error
+    header('Content-Type: application/json');
+    http_response_code(404);
+    echo json_encode([
+        'success' => false, 
+        'error' => 'API endpoint not found: ' . $api_endpoint,
+        'requested_file' => $api_file
+    ]);
+    exit();
 }
 
 // Serve uploaded files from /uploads/ directory (also support legacy /backend/uploads/ URLs)

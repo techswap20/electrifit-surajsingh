@@ -1,4 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 
 const BrandsSlider = ({ brands: incomingBrands = [], minItems = 6 }) => {
   const visibleItems = 6;
@@ -136,25 +137,30 @@ const BrandsSlider = ({ brands: incomingBrands = [], minItems = 6 }) => {
           className="track"
           style={{ transform: `translateX(-${(activeIndex * 100) / visibleItems}%)` }}
         >
-          {brands.map((item, index) => (
-            <div key={`${item.id}-${index}`} className="brand-card">
-              <div
-                className="brand-inner"
-                onClick={() => item.slug && window.location.assign(`/brands/${item.slug}`)}
-              >
-                {item.logo ? (
-                  <img
-                    src={item.logo}
-                    alt={item.name}
-                    onError={(e) => { e.target.src = 'https://via.placeholder.com/160x90?text=No+Logo'; }}
-                  />
-                ) : (
-                  <div className="brand-empty">{item.name}</div>
-                )}
-                <div className="brand-name">{item.name}</div>
+          {brands.map((item, index) => {
+            const brandSlug = item.slug || (item.name ? item.name.toLowerCase().replace(/\s+/g, '-') : '');
+            return (
+              <div key={`${item.id}-${index}`} className="brand-card">
+                <Link 
+                  to={`/brands/${brandSlug}`}
+                  style={{ textDecoration: 'none', color: 'inherit' }}
+                >
+                  <div className="brand-inner">
+                    {item.logo ? (
+                      <img
+                        src={item.logo}
+                        alt={item.name}
+                        onError={(e) => { e.target.src = 'https://via.placeholder.com/160x90?text=No+Logo'; }}
+                      />
+                    ) : (
+                      <div className="brand-empty">{item.name}</div>
+                    )}
+                    <div className="brand-name">{item.name}</div>
+                  </div>
+                </Link>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>

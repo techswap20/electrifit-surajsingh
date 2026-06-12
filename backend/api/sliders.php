@@ -5,6 +5,7 @@ header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE');
 header('Access-Control-Allow-Headers: Content-Type');
 
 require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/mock-data.php';
 
 // Handle preflight requests
 if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
@@ -75,6 +76,19 @@ function normalize_image_url($url) {
 }
 
 $method = $_SERVER['REQUEST_METHOD'];
+
+// ⚠️ Check database connection - if down, use mock data
+$conn = getDBConnection();
+if (!$conn || !isDbConnected($conn)) {
+    // Database is unavailable - return mock data
+    echo json_encode([
+        'success' => true,
+        'data' => getMockSliders(),
+        'count' => count(getMockSliders()),
+        'notice' => 'Mock data returned - MySQL database unavailable. Please start MySQL in WAMP!'
+    ]);
+    exit();
+}
 
 try {
     if ($method === 'GET') {

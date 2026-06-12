@@ -562,6 +562,33 @@ const Categories = () => {
           color: #64748b;
         }
 
+        .form-control::placeholder {
+          color: #64748b;
+        }
+
+        .form-control::-webkit-autofill {
+          -webkit-box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.95) inset;
+          -webkit-text-fill-color: #e2e8f0;
+        }
+
+        .form-control::-webkit-autofill:focus {
+          -webkit-box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.95) inset;
+          -webkit-text-fill-color: #e2e8f0;
+        }
+
+        textarea.form-control {
+          color: #e2e8f0 !important;
+        }
+
+        select.form-control {
+          color: #e2e8f0 !important;
+        }
+
+        select.form-control option {
+          background: rgba(30, 41, 59, 0.95);
+          color: #e2e8f0;
+        }
+
         .btn-group {
           display: flex;
           gap: 1rem;
@@ -710,6 +737,14 @@ const Categories = () => {
                               title="Edit"
                             >
                               ✏️ Edit
+                            </button>
+                            <button
+                              className="icon-btn"
+                              onClick={() => handleAddSubcategory(category)}
+                              title="Add Subcategory"
+                              style={{ color: '#06b6d4' }}
+                            >
+                              ➕ Subcategory
                             </button>
                             <button
                               className="icon-btn danger"

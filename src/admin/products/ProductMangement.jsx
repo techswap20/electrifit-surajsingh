@@ -11,6 +11,7 @@ export default function ProductManagement() {
   const [filterCategory, setFilterCategory] = useState('all');
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
+  const [subcategories, setSubcategories] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [showCategoryModal, setShowCategoryModal] = useState(false);
@@ -23,6 +24,7 @@ export default function ProductManagement() {
     name: '',
     sku: '',
     category_id: '',
+    subcategory_id: '',
     brand_id: '',
     price: '',
     old_price: '',
@@ -83,6 +85,17 @@ export default function ProductManagement() {
     loadBrands();
   }, []);
 
+  // Fetch subcategories when category changes
+  useEffect(() => {
+    if (formData.category_id) {
+      fetchSubcategories(formData.category_id);
+      // Reset subcategory_id when category changes
+      setFormData(prev => ({ ...prev, subcategory_id: '' }));
+    } else {
+      setSubcategories([]);
+    }
+  }, [formData.category_id]);
+
   const fetchCategories = async () => {
     try {
       const controller = new AbortController();
@@ -100,6 +113,20 @@ export default function ProductManagement() {
     } catch (err) { 
       console.error('Error fetching categories:', err);
       // Silently fail for categories as it's not critical
+    }
+  };
+
+  const fetchSubcategories = async (categoryId) => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/subcategories.php?category_id=${categoryId}`);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      
+      const data = await response.json();
+      if (data.success) setSubcategories(data.data || []);
+      else setSubcategories([]);
+    } catch (err) {
+      console.error('Error fetching subcategories:', err);
+      setSubcategories([]);
     }
   };
 
@@ -427,6 +454,7 @@ export default function ProductManagement() {
       name: fullProductData.name,
       sku: fullProductData.sku,
       category_id: String(fullProductData.category_id || ''),
+      subcategory_id: String(fullProductData.subcategory_id || ''),
       brand_id: fullProductData.brand_id || fullProductData.brand || '',
       price: fullProductData.price,
       old_price: fullProductData.old_price || fullProductData.compare_price || '',
@@ -462,7 +490,7 @@ export default function ProductManagement() {
 
   const resetForm = () => {
     setFormData({
-      name: '', sku: '', category_id: categories.length > 0 ? String(categories[0].id) : '', brand_id: '', price: '', old_price: '',
+      name: '', sku: '', category_id: categories.length > 0 ? String(categories[0].id) : '', subcategory_id: '', brand_id: '', price: '', old_price: '',
       stock: '', description: '', seo_url: '', meta_title: '', meta_description: '',
       meta_keywords: '', discount_percentage: 0, image: '', images: [], variants: {},
       variantCombinations: {}, variations: [], home_sections: [], related_products: [],
@@ -504,6 +532,7 @@ export default function ProductManagement() {
     const updatedFormData = {
       ...formData,
       category_id: parseInt(formData.category_id) || null,
+      subcategory_id: formData.subcategory_id ? parseInt(formData.subcategory_id) : null,
       brand_id: formData.brand_id ? parseInt(formData.brand_id) : null,
       price: parseFloat(formData.price) || 0,
       old_price: parseFloat(formData.old_price) || 0,
@@ -784,6 +813,12 @@ export default function ProductManagement() {
         .search-input:focus, .form-control:focus, .form-select:focus { background: rgba(15, 23, 42, 0.7); border-color: var(--electric-cyan); box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2); color: #fff; outline: none; }
         .form-select option { background: #1e293b; color: #fff; }
         .search-input::placeholder, .form-control::placeholder { color: #94a3b8; }
+        textarea.form-control { color: #fff !important; }
+        .form-control::-webkit-autofill { -webkit-box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.7) inset !important; -webkit-text-fill-color: #fff !important; }
+        .form-control::-webkit-autofill:focus { -webkit-box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.7) inset !important; -webkit-text-fill-color: #fff !important; }
+        .form-control::-webkit-autofill::first-line { color: #fff; }
+        input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="tel"], input[type="url"], textarea { color: #fff !important; }
+        input[type="text"]::placeholder, input[type="email"]::placeholder, input[type="password"]::placeholder, input[type="number"]::placeholder, input[type="tel"]::placeholder, input[type="url"]::placeholder, textarea::placeholder { color: #94a3b8 !important; }
         .btn-primary-custom { background: linear-gradient(135deg, var(--electric-cyan), var(--electric-blue)); border: none; color: white; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 600; transition: all 0.3s; cursor: pointer; }
         .btn-primary-custom:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(6, 182, 212, 0.3); }
         .btn-primary-custom:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
@@ -1076,6 +1111,17 @@ export default function ProductManagement() {
                         <button type="button" className="btn-success-custom" onClick={() => setShowCategoryModal(true)}>➕ New Category</button>
                       </div>
                     </div>
+                    {formData.category_id && (
+                      <div className="col-12">
+                        <label className="form-label">Subcategory <span style={{color: '#999', fontSize: '0.9em'}}>(optional)</span></label>
+                        <select className="form-select" value={formData.subcategory_id}
+                          onChange={e => setFormData({ ...formData, subcategory_id: e.target.value })}
+                          style={{ borderColor: 'rgba(6, 182, 212, 0.3)' }}>
+                          <option value="">No Subcategory</option>
+                          {subcategories.map(subcat => <option key={subcat.id} value={subcat.id}>{subcat.name}</option>)}
+                        </select>
+                      </div>
+                    )}
                     <div className="col-12">
                       <label className="form-label">Brand</label>
                       <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>

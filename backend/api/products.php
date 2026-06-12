@@ -7,6 +7,7 @@ header('Access-Control-Allow-Headers: Content-Type');
 if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'OPTIONS') { exit(); }
 
 require __DIR__ . '/../config.php';
+require __DIR__ . '/mock-data.php';
 
 ini_set('display_errors', 0);
 error_reporting(E_ALL);
@@ -18,6 +19,42 @@ set_exception_handler(function($ex) {
     http_response_code(500); header('Content-Type: application/json');
     echo json_encode(['success' => false, 'message' => $ex->getMessage()]); exit();
 });
+
+// ⚠️ Check database connection - if down, use mock data
+$conn = getDBConnection();
+if (!$conn || !isDbConnected($conn)) {
+    // Database is unavailable - return mock data
+    $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+    
+    if ($method === 'GET' && !isset($_GET['id'])) {
+        // Return mock products list
+        echo json_encode([
+            'success' => true,
+            'data' => getMockProducts(),
+            'count' => count(getMockProducts()),
+            'notice' => 'Mock data returned - MySQL database unavailable. Please start MySQL in WAMP!'
+        ]);
+        exit();
+    } elseif ($method === 'GET' && isset($_GET['id'])) {
+        // Return mock product by ID
+        $id = intval($_GET['id']);
+        $mock = getMockProducts();
+        $product = array_filter($mock, fn($p) => $p['id'] == $id);
+        if ($product) {
+            echo json_encode(['success' => true, 'data' => reset($product), 'notice' => 'Mock data']);
+        } else {
+            echo json_encode(['success' => false, 'data' => null, 'notice' => 'Mock product not found']);
+        }
+        exit();
+    } else {
+        http_response_code(503);
+        echo json_encode([
+            'success' => false,
+            'message' => 'Database unavailable. Please start MySQL in WAMP and try POST/PUT/DELETE operations again.'
+        ]);
+        exit();
+    }
+}
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 

@@ -110,6 +110,27 @@ export default function CouponManagement() {
 
   return (
     <div style={{ padding: '2rem', minHeight: '100vh', backgroundColor: '#0f172a', color: '#fff', width: '100%', boxSizing: 'border-box' }}>
+      <style>{`
+        input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], textarea, select {
+          color: #fff !important;
+          background-color: rgba(15, 23, 42, 0.95) !important;
+        }
+        input[type="text"]::placeholder, input[type="email"]::placeholder, input[type="password"]::placeholder, input[type="number"]::placeholder, input[type="date"]::placeholder, textarea::placeholder {
+          color: #94a3b8 !important;
+        }
+        input::-webkit-autofill {
+          -webkit-box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.95) inset !important;
+          -webkit-text-fill-color: #fff !important;
+        }
+        input::-webkit-autofill:focus {
+          -webkit-box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.95) inset !important;
+          -webkit-text-fill-color: #fff !important;
+        }
+        select option {
+          background: rgba(30, 41, 59, 0.95);
+          color: #fff;
+        }
+      `}</style>
       <h1 style={{ fontSize: '2rem', marginBottom: '2rem' }}>Coupon Management</h1>
 
         <button

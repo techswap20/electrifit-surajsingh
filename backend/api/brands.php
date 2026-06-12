@@ -123,6 +123,23 @@ if ($method === 'GET') {
         exit();
     }
 
+    // Support querying by slug
+    if (isset($_GET['slug'])) {
+        $slug = $_GET['slug'];
+        $stmt = $conn->prepare("SELECT * FROM brands WHERE slug = ? OR name = ?");
+        $stmt->bind_param('ss', $slug, $slug);
+        $stmt->execute();
+        $res = $stmt->get_result();
+        $row = $res->fetch_assoc();
+        if ($row) {
+            $row['image'] = normalizeUploadsUrl($row['image']);
+            $row['logo'] = normalizeUploadsUrl($row['logo'] ?? $row['image'] ?? '');
+            echo json_encode(['success' => true, 'data' => $row]);
+        }
+        else { http_response_code(404); echo json_encode(['success' => false, 'message' => 'Brand not found']); }
+        exit();
+    }
+
     $q = "SELECT * FROM brands ORDER BY id DESC";
     $result = $conn->query($q);
     $rows = [];

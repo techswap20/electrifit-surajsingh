@@ -261,11 +261,26 @@ Electrifit Team`
           box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
         }
 
+        .form-control::placeholder {
+          color: #64748b;
+        }
+
+        .form-control::-webkit-autofill {
+          -webkit-box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.95) inset !important;
+          -webkit-text-fill-color: #e2e8f0 !important;
+        }
+
+        .form-control::-webkit-autofill:focus {
+          -webkit-box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.95) inset !important;
+          -webkit-text-fill-color: #e2e8f0 !important;
+        }
+
         .form-control textarea {
           resize: vertical;
           min-height: 200px;
           font-family: 'Courier New', monospace;
           font-size: 0.9rem;
+          color: #e2e8f0 !important;
         }
 
         .variables-hint {

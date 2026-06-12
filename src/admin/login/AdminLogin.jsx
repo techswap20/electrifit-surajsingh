@@ -168,6 +168,16 @@ const AdminLogin = () => {
           color: #64748b;
         }
 
+        input::-webkit-autofill {
+          -webkit-box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.95) inset !important;
+          -webkit-text-fill-color: #e2e8f0 !important;
+        }
+
+        input::-webkit-autofill:focus {
+          -webkit-box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.95) inset !important;
+          -webkit-text-fill-color: #e2e8f0 !important;
+        }
+
         .error-message {
           background: rgba(239, 68, 68, 0.1);
           border: 1px solid rgba(239, 68, 68, 0.5);

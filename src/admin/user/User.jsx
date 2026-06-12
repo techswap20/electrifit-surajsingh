@@ -390,6 +390,33 @@ export default function UserManagement() {
           box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
         }
 
+        .form-control-custom::placeholder {
+          color: #64748b;
+        }
+
+        textarea.form-control-custom {
+          color: #e2e8f0 !important;
+        }
+
+        select.form-control-custom {
+          color: #e2e8f0 !important;
+        }
+
+        select.form-control-custom option {
+          background: rgba(30, 41, 59, 0.95);
+          color: #e2e8f0;
+        }
+
+        .form-control-custom::-webkit-autofill {
+          -webkit-box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.95) inset !important;
+          -webkit-text-fill-color: #e2e8f0 !important;
+        }
+
+        .form-control-custom::-webkit-autofill:focus {
+          -webkit-box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.95) inset !important;
+          -webkit-text-fill-color: #e2e8f0 !important;
+        }
+
         .btn-group {
           display: flex;
           gap: 1rem;

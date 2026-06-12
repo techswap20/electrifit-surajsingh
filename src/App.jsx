@@ -35,8 +35,11 @@ import ShippingManagement from './admin/shipping/Shipping';
 import PaymentsManagement from './admin/payments/Payments';
 import EmailTemplates from './admin/emails/Emails';
 import FrontendEditor from './admin/frontend-editor/FrontendEditor';
-import Brands from './admin/brands/Brands';
+import AdminBrands from './admin/brands/Brands';
 import SliderManagement from './admin/sliders/SliderManagement';
+
+// Pages
+import BrandsPage from './pages/brands/Brands';
 
 // Modals & components
 import CartModal from './components/CartModal';
@@ -197,6 +200,7 @@ const App = () => {
 
           {/* Other Pages */}
           <Route path="/shop" element={<Shop onAddToCart={addToCart} />} />
+          <Route path="/brands/:slug" element={<BrandsPage onAddToCart={addToCart} />} />
           <Route path="/categories/:slug" element={<Categories />} />
           <Route path="/categories" element={<Categories />} />
           <Route path="/contactus" element={<Contact />} />
@@ -235,7 +239,7 @@ const App = () => {
           <Route path="shipping" element={<ShippingManagement />} />
           <Route path="payments" element={<PaymentsManagement />} />
           <Route path="emails" element={<EmailTemplates />} />
-          <Route path="brands" element={<Brands />} />
+          <Route path="brands" element={<AdminBrands />} />
         </Route>
 
         {/* Legacy routes (redirect to new admin routes) - DEPRECATED */}

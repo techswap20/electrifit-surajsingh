@@ -354,6 +354,10 @@ const FrontendEditor = () => {
         input[type=text].ef-inp, input[type=email].ef-inp, input[type=number].ef-inp, input[type=color].ef-inp, input[type=url].ef-inp, select.ef-inp, textarea.ef-inp { width:100%; padding:0.6rem; background:rgba(30,41,59,0.8); border:1px solid var(--glow); border-radius:0.4rem; color:#fff; font-size:0.9rem; box-sizing:border-box; font-family:inherit; transition:all 0.3s; }
         input[type=text].ef-inp:focus, textarea.ef-inp:focus, select.ef-inp:focus { outline:none; border-color:var(--cyan); box-shadow:0 0 0 3px rgba(6,182,212,0.1); }
         select.ef-inp option { background:#1e293b; color:#fff; }
+        .ef-inp::-webkit-autofill { -webkit-box-shadow: 0 0 0 1000px rgba(30,41,59,0.8) inset !important; -webkit-text-fill-color: #fff !important; }
+        .ef-inp::-webkit-autofill:focus { -webkit-box-shadow: 0 0 0 1000px rgba(30,41,59,0.8) inset !important; -webkit-text-fill-color: #fff !important; }
+        .ef-inp::placeholder { color: #94a3b8 !important; }
+        textarea.ef-inp { color: #fff !important; }
         .section-title { font-size:1rem; font-weight:600; color:var(--cyan); margin:0 0 1rem 0; padding-bottom:0.75rem; border-bottom:1px solid var(--glow); }
         .brand-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:1rem; margin-top:1rem; }
         .brand-card { background:rgba(30,41,59,0.5); border:1px solid var(--glow); border-radius:0.5rem; padding:1rem; text-align:center; transition:all 0.3s; }

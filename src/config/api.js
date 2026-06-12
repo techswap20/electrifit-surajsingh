@@ -56,12 +56,18 @@ const productionApiFallback = `${productionBackendRoot}/api`;
 const productionRootApiBase = `${origin}/backend/api`;
 const productionRootApiFallback = `${origin}/api`;
 
+// Use relative URLs for Vite dev so proxy can intercept
+const devApiUrl = appBasePath ? `${appBasePath}/backend/api` : '/electrifit/backend/api';
+const mockApiUrl = isViteDev && isLocalhost 
+  ? devApiUrl  // Use relative URL for Vite proxy
+  : `${origin}${appBasePath}/backend/api`;
+
 export const API_BASE_URL = isLocalhost
-  ? wampApiUrl  // Always use WAMP for local development
+  ? mockApiUrl  // Use relative endpoints for local development
   : productionApiBase;
 
 export const API_FALLBACK_URL = isLocalhost
-  ? wampApiUrl  // Use WAMP API
+  ? mockApiUrl  // Use relative API as fallback
   : productionApiFallback;
 
 export const API_URL = API_BASE_URL; // Alias for convenience

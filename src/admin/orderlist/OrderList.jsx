@@ -259,6 +259,20 @@ export default function OrderManagement() {
           color: #fff;
         }
 
+        .search-input::-webkit-autofill {
+          -webkit-box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.7) inset !important;
+          -webkit-text-fill-color: #fff !important;
+        }
+
+        .search-input::-webkit-autofill:focus {
+          -webkit-box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.7) inset !important;
+          -webkit-text-fill-color: #fff !important;
+        }
+
+        .search-input::placeholder {
+          color: #94a3b8;
+        }
+
         .btn-outline-custom {
           background: transparent;
           border: 1px solid var(--electric-cyan);

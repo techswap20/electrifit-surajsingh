@@ -224,6 +224,12 @@ const Brands = () => {
         .form-label { color: #cbd5e1; font-weight:600; margin-bottom:0.5rem; display:block }
         .form-control { width:100%; background: rgba(15,23,42,0.8); border:1px solid rgba(6,182,212,0.3); color:#e2e8f0; padding:0.75rem; border-radius:0.5rem }
         .form-control:focus { outline:none; border-color:var(--electric-cyan); background: rgba(15,23,42,0.95); box-shadow:0 0 0 3px rgba(6,182,212,0.1) }
+        .form-control::placeholder { color: #64748b; }
+        textarea.form-control { color: #e2e8f0 !important; }
+        select.form-control { color: #e2e8f0 !important; }
+        select.form-control option { background: rgba(30, 41, 59, 0.95); color: #e2e8f0; }
+        .form-control::-webkit-autofill { -webkit-box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.95) inset !important; -webkit-text-fill-color: #e2e8f0 !important; }
+        .form-control::-webkit-autofill:focus { -webkit-box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.95) inset !important; -webkit-text-fill-color: #e2e8f0 !important; }
 
         @media (max-width:768px) { .admin-container { padding:1rem } .table { font-size:0.85rem } .category-img { width:40px; height:40px } }
       `}</style>

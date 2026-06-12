@@ -48,17 +48,9 @@ function getDBConnection() {
         $lastError = $conn->connect_error ?: 'Unknown MySQL connection error';
     }
 
-    http_response_code(500);
-    echo json_encode([
-        'success' => false,
-        'message' => 'Database connection failed: ' . $lastError,
-        'debug' => [
-            'host' => DB_HOST,
-            'user' => DB_USER,
-            'database' => DB_NAME
-        ]
-    ]);
-    exit();
+    // Return null on failure instead of exiting
+    // This allows API endpoints to handle it gracefully with mock data
+    return null;
 }
 
 // CORS Headers
@@ -145,5 +137,4 @@ if (!$publicBase) {
 
 if (!$publicBase) $publicBase = '';
 define('PUBLIC_BASE_URL', $publicBase);
-?>
 

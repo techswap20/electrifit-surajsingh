@@ -124,6 +124,10 @@ export default function SliderManagement() {
         .preview-box { background:#000; border-radius:0.4rem; padding:1rem; margin-top:0.75rem; }
         input[type=file] { background:rgba(30,41,59,0.8); border:1px solid rgba(6,182,212,0.2); border-radius:0.4rem; color:#fff; padding:0.5rem; width:100%; }
         input[type=file]::file-selector-button { background:linear-gradient(135deg,#06b6d4,#3b82f6); color:#fff; border:none; padding:0.4rem 0.8rem; border-radius:0.3rem; margin-right:0.5rem; cursor:pointer; }
+        input[type="text"], input[type="email"], input[type="password"], input[type="number"], textarea, select { color: #fff !important; background-color: rgba(15, 23, 42, 0.8) !important; }
+        input[type="text"]::placeholder, input[type="email"]::placeholder, input[type="password"]::placeholder, input[type="number"]::placeholder, textarea::placeholder { color: #94a3b8 !important; }
+        input::-webkit-autofill { -webkit-box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.95) inset !important; -webkit-text-fill-color: #fff !important; }
+        input::-webkit-autofill:focus { -webkit-box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.95) inset !important; -webkit-text-fill-color: #fff !important; }
       `}</style>
 
       <div className="editor-wrap">
