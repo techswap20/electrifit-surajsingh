@@ -12,6 +12,7 @@ export default function ProductManagement() {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [subcategories, setSubcategories] = useState([]);
+  const isLoadingProduct = React.useRef(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [showCategoryModal, setShowCategoryModal] = useState(false);
@@ -89,8 +90,10 @@ export default function ProductManagement() {
   useEffect(() => {
     if (formData.category_id) {
       fetchSubcategories(formData.category_id);
-      // Reset subcategory_id when category changes
-      setFormData(prev => ({ ...prev, subcategory_id: '' }));
+      // Reset subcategory_id when category changes (but not when loading a product for editing)
+      if (!isLoadingProduct.current) {
+        setFormData(prev => ({ ...prev, subcategory_id: '' }));
+      }
     } else {
       setSubcategories([]);
     }
@@ -484,6 +487,7 @@ export default function ProductManagement() {
       brand_logo: fullProductData.brand_logo || '',
       rating: fullProductData.rating || '',
     });
+    setTimeout(() => { isLoadingProduct.current = false; }, 100);
     setImageURLs(productImages);
     setActiveView('edit');
   };
