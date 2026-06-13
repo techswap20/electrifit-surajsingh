@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { API_BASE_URL, API_FALLBACK_URL, BACKEND_URL } from '../../config/api';
 import { exportToCSV } from '../../utils/exportToCSV';
@@ -12,7 +12,7 @@ export default function ProductManagement() {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [subcategories, setSubcategories] = useState([]);
-  const isLoadingProduct = React.useRef(false);
+  const isLoadingProduct = useRef(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [showCategoryModal, setShowCategoryModal] = useState(false);
