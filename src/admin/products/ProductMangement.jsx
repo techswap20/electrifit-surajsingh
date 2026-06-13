@@ -119,14 +119,16 @@ export default function ProductManagement() {
     }
   };
 
-  const fetchSubcategories = async (categoryId) => {
+  const fetchSubcategories = async (categoryId, preselectId) => {
     try {
       const response = await fetch(`${API_BASE_URL}/subcategories.php?category_id=${categoryId}`);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       
       const data = await response.json();
-      if (data.success) setSubcategories(data.data || []);
-      else setSubcategories([]);
+      if (data.success) {
+        setSubcategories(data.data || []);
+        if (preselectId) setFormData(prev => ({ ...prev, subcategory_id: String(preselectId) }));
+      } else setSubcategories([]);
     } catch (err) {
       console.error('Error fetching subcategories:', err);
       setSubcategories([]);
