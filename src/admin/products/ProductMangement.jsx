@@ -454,6 +454,8 @@ export default function ProductManagement() {
       }
     } catch (e) { parsedVariations = []; }
 
+    isLoadingProduct.current = true;
+    isLoadingProduct.subcatId = String(fullProductData.subcategory_id || '');
     setFormData({
       id: fullProductData.id,
       name: fullProductData.name,
