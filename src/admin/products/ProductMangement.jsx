@@ -89,7 +89,7 @@ export default function ProductManagement() {
   // Fetch subcategories when category changes
   useEffect(() => {
     if (formData.category_id) {
-      fetchSubcategories(formData.category_id);
+      fetchSubcategories(formData.category_id, isLoadingProduct.current ? isLoadingProduct.subcatId : null);
       // Reset subcategory_id when category changes (but not when loading a product for editing)
       if (!isLoadingProduct.current) {
         setFormData(prev => ({ ...prev, subcategory_id: '' }));
@@ -457,7 +457,7 @@ export default function ProductManagement() {
       name: fullProductData.name,
       sku: fullProductData.sku,
       category_id: String(fullProductData.category_id || ''),
-      subcategory_id: String(fullProductData.subcategory_id || ''),
+      subcategory_id: '',
       brand_id: fullProductData.brand_id || fullProductData.brand || '',
       price: fullProductData.price,
       old_price: fullProductData.old_price || fullProductData.compare_price || '',
