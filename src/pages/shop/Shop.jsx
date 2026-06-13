@@ -824,7 +824,14 @@ const Shop = ({ onAddToCart = () => {} }) => {
                   </div>
 
                   <div className="product-body">
-                    <div className="product-category">{product.category_name}</div>
+                    <div className="product-category">
+                      {product.category_name}
+                      {product.subcategory_id && product.subcategory_name && (
+                        <span style={{ marginLeft: '6px', fontSize: '0.85em', opacity: 0.8 }}>
+                          → {product.subcategory_name}
+                        </span>
+                      )}
+                    </div>
                     <h5 className="product-name">{product.name}</h5>
 
                     <div className="product-rating">

@@ -34,24 +34,18 @@ export const getImageUrl = (imagePath) => {
   // Normalize path
   const normalized = normalizeUrlPath(trimmed.startsWith('/') ? trimmed : `/${trimmed}`);
   
-  // For relative image paths, we need to use current origin on dev to avoid ORB errors
-  const isDevServer = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') && window.location.port === '5173';
-  const currentOrigin = window.location.origin; // Will be http://127.0.0.1:5173 on dev
-  
+  // For image/upload paths, always use BACKEND_URL (which points to PHP server on dev)
   if (normalized.startsWith('/uploads/') || normalized.startsWith('/backend/uploads/')) {
     // Strip /backend prefix for cleaner paths
-    const imagePath = normalized.replace(/^\/backend/, '');
-    
-    if (isDevServer) {
-      // On dev server, use current origin to access through Vite proxy
-      return `${currentOrigin}${imagePath}`;
-    } else {
-      // On production, use BACKEND_URL
-      return `${BACKEND_URL}${imagePath}`;
-    }
+    const cleanPath = normalized.replace(/^\/backend/, '');
+    // Always use BACKEND_URL to access files from the backend server
+    return `${BACKEND_URL}${cleanPath}`;
   }
 
   // For other paths, use appropriate origin
+  const isDevServer = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') && window.location.port === '5173';
+  const currentOrigin = window.location.origin;
+  
   if (normalized.startsWith('/backend/') || normalized.startsWith('/api/')) {
     return isDevServer ? `${currentOrigin}${normalized}` : `${BACKEND_URL}${normalized}`;
   }

@@ -691,6 +691,7 @@ export default function ProductDetail() {
       { label: 'SKU',               key: 'sku',               icon: '🏷️' },
       { label: 'Brand',             key: 'brand_name',        icon: '🏢' },
       { label: 'Category',          key: 'category_name',     icon: '📁' },
+      { label: 'Subcategory',       key: 'subcategory_name',  icon: '📂' },
     ];
     return specMap.filter(s => p[s.key]).map(s => ({ ...s, value: p[s.key] }));
   };
@@ -885,6 +886,11 @@ export default function ProductDetail() {
           {product.category_name && (
             <span style={{ background: 'linear-gradient(135deg,#1f3a87,#0ba0cd)', color: '#fff', padding: '.35rem .8rem', borderRadius: '1rem', fontSize: '.75rem', fontWeight: 700, textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
               {product.category_name}
+            </span>
+          )}
+          {product.subcategory_id && product.subcategory_name && (
+            <span style={{ background: 'linear-gradient(135deg,#0f766e,#38bdf8)', color: '#fff', padding: '.35rem .8rem', borderRadius: '1rem', fontSize: '.75rem', fontWeight: 700, textTransform: 'uppercase', whiteSpace: 'nowrap', marginLeft: '.5rem' }}>
+              {product.subcategory_name}
             </span>
           )}
         </div>

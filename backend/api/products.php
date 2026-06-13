@@ -395,9 +395,9 @@ if (isset($_GET['id'])) {
     $bj = $hasBrands ? " LEFT JOIN brands b ON p.brand_id=b.id" : "";
     $bs = $hasBrands ? ", b.slug as brand_slug" : "";
 
-    $sql = "SELECT p.*, $specFields, c.name as category_name, c.slug as category_slug $bs,
+    $sql = "SELECT p.*, $specFields, c.name as category_name, c.slug as category_slug, s.name as subcategory_name, s.slug as subcategory_slug $bs,
             (SELECT image_url FROM product_images WHERE product_id=p.id AND is_primary=1 LIMIT 1) as image
-            FROM products p LEFT JOIN categories c ON p.category_id=c.id $bj WHERE p.id=?";
+            FROM products p LEFT JOIN categories c ON p.category_id=c.id LEFT JOIN subcategories s ON p.subcategory_id=s.id $bj WHERE p.id=?";
 
     $stmt = $conn->prepare($sql);
     if (!$stmt) { http_response_code(500); echo json_encode(['success'=>false,'message'=>'Database query failed: '.$conn->error]); exit(); }
@@ -452,10 +452,10 @@ $brand     = $_GET['brand'] ?? null;
 $bj = $hasBrands ? " LEFT JOIN brands b ON p.brand_id=b.id" : "";
 $bs = $hasBrands ? ", b.slug as brand_slug" : "";
 
-$sql = "SELECT p.*, $specFields, c.name as category_name, c.slug as category_slug $bs,
+$sql = "SELECT p.*, $specFields, c.name as category_name, c.slug as category_slug, s.name as subcategory_name, s.slug as subcategory_slug $bs,
         (SELECT image_url FROM product_images WHERE product_id=p.id LIMIT 1) as image,
         (SELECT COUNT(*) FROM product_images WHERE product_id=p.id) as images_count
-        FROM products p LEFT JOIN categories c ON p.category_id=c.id $bj WHERE 1=1";
+        FROM products p LEFT JOIN categories c ON p.category_id=c.id LEFT JOIN subcategories s ON p.subcategory_id=s.id $bj WHERE 1=1";
 
 if ($featured==='true')   $sql .= " AND p.is_featured=1";
 if ($bestseller==='true') $sql .= " AND p.is_bestseller=1";
@@ -651,7 +651,7 @@ function getProductData($conn, $id) {
     $bj = $hasBrands ? " LEFT JOIN brands b ON p.brand_id=b.id" : "";
     $bs = $hasBrands ? ", b.slug as brand_slug" : "";
 
-    $sql = "SELECT p.*, $specFields, c.name as category_name, c.slug as category_slug $bs,\n            (SELECT image_url FROM product_images WHERE product_id=p.id AND is_primary=1 LIMIT 1) as image\n            FROM products p LEFT JOIN categories c ON p.category_id=c.id $bj WHERE p.id=?";
+    $sql = "SELECT p.*, $specFields, c.name as category_name, c.slug as category_slug, s.name as subcategory_name, s.slug as subcategory_slug $bs,\n            (SELECT image_url FROM product_images WHERE product_id=p.id AND is_primary=1 LIMIT 1) as image\n            FROM products p LEFT JOIN categories c ON p.category_id=c.id LEFT JOIN subcategories s ON p.subcategory_id=s.id $bj WHERE p.id=?";
 
     $stmt = $conn->prepare($sql);
     if (!$stmt) {

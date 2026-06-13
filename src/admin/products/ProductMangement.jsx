@@ -1432,8 +1432,8 @@ export default function ProductManagement() {
                   </div>
                 </div>
 
-                {/* ── Filter by Category (original feature) ── */}
-                <div className="form-section">
+                {/* ── Filter by Category (original feature) - HIDDEN since category is selected above ── */}
+                <div className="form-section" style={{ display: 'none' }}>
                   <label style={{ color: '#94a3b8', fontSize: '0.9rem', display: 'block', marginBottom: '0.75rem', fontWeight: '500' }}>Filter by Category</label>
                   <div style={{ backgroundColor: '#0f172a', border: '1px solid #334155', borderRadius: '8px', height: '120px', overflowY: 'auto', padding: '10px', display: 'flex', flexWrap: 'wrap', gap: '8px', alignContent: 'flex-start' }}>
                     {categories.length > 0 ? categories.map(cat => (
