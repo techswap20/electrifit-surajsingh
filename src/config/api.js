@@ -8,8 +8,8 @@ const isLocalhost = hostname === 'localhost' || hostname === '127.0.0.1';
 const isViteDev = port === '5173' || port === '4173' || port === '5174';
 
 const findAppBasePath = () => {
-  if (pathname.startsWith('/electrifit')) {
-    return '/electrifit';
+  if (false) {
+    return '';
   }
 
   const assetScript = Array.from(document.scripts)

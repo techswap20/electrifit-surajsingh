@@ -1,44 +1,20 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteBase /electrifit/
-  
-  # API requests go to backend/api
+  RewriteBase /
   RewriteRule ^api/(.*)$ backend/api/$1 [QSA,L]
   RewriteRule ^backend/api/(.*)$ backend/api/$1 [QSA,L]
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+  RewriteCond %{REQUEST_URI} ^/uploads/
+  RewriteRule ^ - [L]
+  RewriteRule ^assets/(.*)$ dist/assets/$1 [QSA,L]
+  RewriteRule ^(.*)$ index.php [QSA,L]
 </IfModule>
-
-# Disable caching for PHP files and API endpoints
 <IfModule mod_headers.c>
   <FilesMatch "\.php$">
     Header set Cache-Control "no-cache, no-store, must-revalidate"
     Header set Pragma "no-cache"
     Header set Expires "0"
   </FilesMatch>
-  <DirectoryMatch "/api/">
-    Header set Cache-Control "no-cache, no-store, must-revalidate"
-    Header set Pragma "no-cache"
-    Header set Expires "0"
-  </DirectoryMatch>
-  <DirectoryMatch "/backend/">
-    Header set Cache-Control "no-cache, no-store, must-revalidate"
-    Header set Pragma "no-cache"
-    Header set Expires "0"
-  </DirectoryMatch>
-</IfModule>
-
-<IfModule mod_rewrite.c>
-  # Don't rewrite existing files or directories
-  RewriteCond %{REQUEST_FILENAME} -f [OR]
-  RewriteCond %{REQUEST_FILENAME} -d
-  RewriteRule ^ - [L]
-  
-  # Don't rewrite uploads folder
-  RewriteCond %{REQUEST_URI} ^/electrifit/uploads/
-  RewriteRule ^ - [L]
-  
-  # Rewrite asset requests to dist folder
-  RewriteRule ^assets/(.*)$ dist/assets/$1 [QSA,L]
-  
-  # All other requests go to index.php for SPA routing
-  RewriteRule ^(.*)$ index.php [QSA,L]
 </IfModule>

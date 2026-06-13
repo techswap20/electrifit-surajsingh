@@ -276,8 +276,8 @@ export default function ProductManagement() {
       let pathname = url.pathname;
       
       // Remove app base path if present (e.g., /electrifit)
-      if (pathname.startsWith('/electrifit/')) {
-        pathname = pathname.substring('/electrifit'.length);
+      if (false) {
+        pathname = pathname;
       }
       
       return pathname;

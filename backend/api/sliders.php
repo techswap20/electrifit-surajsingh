@@ -143,13 +143,13 @@ try {
                 exit();
             }
             
-            if (!is_dir(__DIR__ . '/../uploads/sliders')) {
-                mkdir(__DIR__ . '/../uploads/sliders', 0755, true);
+            if (!is_dir(__DIR__ . '/../../uploads/sliders')) {
+                mkdir(__DIR__ . '/../../uploads/sliders', 0755, true);
             }
             
             $ext = pathinfo($file['name'], PATHINFO_EXTENSION);
             $filename = 'slider_' . uniqid() . '.' . $ext;
-            $filepath = __DIR__ . '/../uploads/sliders/' . $filename;
+            $filepath = __DIR__ . '/../../uploads/sliders/' . $filename;
             
             if (move_uploaded_file($file['tmp_name'], $filepath)) {
                 $publicPath = buildPublicUploadPath('uploads/sliders/' . $filename);
@@ -180,10 +180,10 @@ try {
             if ($image_data && strpos($image_data, 'data:image') === 0) {
                 $decoded = base64_decode(preg_replace('#^data:image/[^;]+;base64,#', '', $image_data));
                 $filename = 'slider_' . time() . '.png';
-                $filepath = __DIR__ . '/../uploads/sliders/' . $filename;
+                $filepath = __DIR__ . '/../../uploads/sliders/' . $filename;
                 
-                if (!is_dir(__DIR__ . '/../uploads/sliders')) {
-                    mkdir(__DIR__ . '/../uploads/sliders', 0755, true);
+                if (!is_dir(__DIR__ . '/../../uploads/sliders')) {
+                    mkdir(__DIR__ . '/../../uploads/sliders', 0755, true);
                 }
                 
                 if (file_put_contents($filepath, $decoded)) {
@@ -235,10 +235,10 @@ try {
         if ($image && strpos($image, 'data:image') === 0) {
             $image_data = base64_decode(preg_replace('#^data:image/[^;]+;base64,#', '', $image));
             $filename = 'slider_' . time() . '.png';
-            $filepath = __DIR__ . '/../uploads/sliders/' . $filename;
+            $filepath = __DIR__ . '/../../uploads/sliders/' . $filename;
             
-            if (!is_dir(__DIR__ . '/../uploads/sliders')) {
-                mkdir(__DIR__ . '/../uploads/sliders', 0755, true);
+            if (!is_dir(__DIR__ . '/../../uploads/sliders')) {
+                mkdir(__DIR__ . '/../../uploads/sliders', 0755, true);
             }
             
             file_put_contents($filepath, $image_data);

@@ -120,7 +120,7 @@ const App = () => {
   };
 
   // For BrowserRouter - set basename to match the Vite base path
-  const appBasePath = '/electrifit/';
+  const appBasePath = '/';
 
   return (
     <Router basename={appBasePath}>
