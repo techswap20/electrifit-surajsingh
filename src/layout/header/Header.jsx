@@ -268,7 +268,7 @@ const Header = ({ onProfileClick, onSearch, cartCount = 0 }) => {
           box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
           max-height: 400px;
           overflow-y: auto;
-          z-index: 1000;
+          z-index: 99999;
           margin-top: -4px;
         }
 
@@ -569,7 +569,7 @@ const Header = ({ onProfileClick, onSearch, cartCount = 0 }) => {
           visibility: hidden;
           transition: all 0.3s ease;
           transform: translateY(-10px);
-          z-index: 1000;
+          z-index: 99999;
           margin-top: 8px;
         }
 
