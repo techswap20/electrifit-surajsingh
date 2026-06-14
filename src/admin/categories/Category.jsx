@@ -14,6 +14,8 @@ const Categories = () => {
   const [subcategoryName, setSubcategoryName] = useState('');
   const [subcategoryDesc, setSubcategoryDesc] = useState('');
   const [submittingSubcategory, setSubmittingSubcategory] = useState(false);
+  const [editSubcategoryMode, setEditSubcategoryMode] = useState(false);
+  const [editSubcategoryId, setEditSubcategoryId] = useState(null);
   const [expandedCategory, setExpandedCategory] = useState(null);
   const [currentCategory, setCurrentCategory] = useState({
     id: '',
@@ -777,7 +779,22 @@ const Categories = () => {
                                       <td>{sub.name}</td>
                                       <td><span className="badge-count">{sub.product_count || 0}</span></td>
                                       <td><code style={{ color: '#06b6d4', fontSize: '0.8rem' }}>{sub.slug}</code></td>
-                                      <td>
+                                      <td style={{ display: 'flex', gap: '0.4rem' }}>
+                                        <button
+                                          className="icon-btn"
+                                          onClick={() => {
+                                            setSelectedCategory(category);
+                                            setSubcategoryName(sub.name);
+                                            setSubcategoryDesc(sub.description || '');
+                                            setEditSubcategoryMode(true);
+                                            setEditSubcategoryId(sub.id);
+                                            setShowSubcategoryModal(true);
+                                          }}
+                                          title="Edit"
+                                          style={{ padding: '0.4rem 0.6rem', fontSize: '0.85rem' }}
+                                        >
+                                          ✏️
+                                        </button>
                                         <button
                                           className="icon-btn danger"
                                           onClick={() => handleDeleteSubcategory(sub.id, category.id)}
