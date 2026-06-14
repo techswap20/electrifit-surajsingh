@@ -852,26 +852,7 @@ const Categories = () => {
                   />
                 </div>
 
-                <div className="form-group">
-                  <label className="form-label">Parent Category</label>
-                  <select
-                    className="form-control"
-                    value={currentCategory.parent_id || ''}
-                    onChange={(e) => setCurrentCategory({
-                      ...currentCategory,
-                      parent_id: e.target.value ? parseInt(e.target.value, 10) : null
-                    })}
-                  >
-                    <option value="">No parent (top-level category)</option>
-                    {categories
-                      .filter((cat) => cat.id !== currentCategory.id)
-                      .map((cat) => (
-                        <option key={cat.id} value={cat.id}>
-                          {cat.name}
-                        </option>
-                      ))}
-                  </select>
-                </div>
+
 
                 <div className="form-group">
                   <label className="form-label">Description</label>
